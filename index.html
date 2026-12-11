@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Background</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    /* Fill the screen like background-size: cover, keeping 16:9 */
+    iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100vw, 177.78vh);
+      height: max(100vh, 56.25vw);
+      transform: translate(-50%, -50%);
+      border: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://www.youtube.com/embed/AFU0TsKyYgA?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&loop=1&playlist=AFU0TsKyYgA&playsinline=1&iv_load_policy=3&disablekb=1"
+    allow="autoplay; fullscreen; encrypted-media"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+</body>
+</html>

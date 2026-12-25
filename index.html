@@ -17,8 +17,9 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: max(100vw, 177.78vh);
-      height: max(100vh, 56.25vw);
+      /* 115% of the screen so the YouTube controls and title are pushed off-screen */
+      width: max(115vw, 204.45vh);
+      height: max(115vh, 64.69vw);
       transform: translate(-50%, -50%);
       border: 0;
       pointer-events: none;
@@ -26,10 +27,44 @@
   </style>
 </head>
 <body>
-  <iframe
-    src="https://www.youtube.com/embed/AFU0TsKyYgA?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&loop=1&playlist=AFU0TsKyYgA&playsinline=1&iv_load_policy=3&disablekb=1"
-    allow="autoplay; fullscreen; encrypted-media"
-    referrerpolicy="strict-origin-when-cross-origin">
-  </iframe>
+  <div id="player"></div>
+
+  <script>
+    // Ask YouTube for 4K (highres) once the player is ready and again when playback starts.
+    // If the video has no 4K, YouTube uses the best quality it has.
+    // YouTube treats this as a request, so it can still pick a lower quality.
+    var VIDEO_ID = "AFU0TsKyYgA";
+    var player;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("player", {
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: 1, mute: 1, controls: 0, rel: 0, modestbranding: 1,
+          loop: 1, playlist: VIDEO_ID, playsinline: 1, iv_load_policy: 3, disablekb: 1
+        },
+        events: {
+          onReady: function (e) {
+            e.target.setPlaybackQuality("highres");
+            e.target.playVideo();
+          },
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) {
+              e.target.setPlaybackQuality("highres");
+            }
+            // The pause overlay (big pause/prev buttons) only shows when paused, so resume right away
+            if (e.data === YT.PlayerState.PAUSED) {
+              e.target.playVideo();
+            }
+            if (e.data === YT.PlayerState.ENDED) {
+              e.target.seekTo(0);
+              e.target.playVideo();
+            }
+          }
+        }
+      });
+    }
+  </script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
